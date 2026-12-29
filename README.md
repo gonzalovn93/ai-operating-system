@@ -12,13 +12,13 @@ An agentic operating system layer that turns natural language into structured wo
 │ Learning │ Content  │ Career   │    PM    │     Agents      │
 │Productiv.│  Voice   │   OS     │ Toolkit  │  (High-Context) │
 ├──────────┼──────────┼──────────┼──────────┼─────────────────┤
-│ 8 flows  │ 5 modules│ 4 flows  │38 flows  │  6 copilots     │
-│ Digest   │ Ideation │ Hunt     │ PRDs     │  Career         │
-│ Learning │ Posts    │ Scout    │ OKRs     │  Recruiting     │
-│ Reviews  │ Retro   │ Blitz    │ Analysis │  Branding       │
-│ Granola  │ Editor   │ Nurture  │ Cases    │  Positioning    │
-│ Tasks    │ Thumbs   │          │          │  PM Copilot     │
-│ Habits   │          │          │          │  Intel Agent    │
+│ 8 flows  │ 6 modules│ 5 flows  │38 flows  │  5 copilots     │
+│ Digest   │ Ideation │ Hunt     │ PRDs     │  PM Copilot     │
+│ Learning │ Posts    │ Scout    │ OKRs     │  Branding       │
+│ Reviews  │ Retro    │ Blitz    │ Analysis │  Career (arch.) │
+│ Granola  │ Editor   │ Nurture  │ Cases    │  Recruiting     │
+│ Tasks    │ Thumbs   │ Signals  │          │  Positioning    │
+│ Habits   │ Byte     │          │          │                 │
 ├──────────┴──────────┴──────────┴──────────┴─────────────────┤
 │               Model Selection Layer (ModelStack)             │
 │      Best model per task · drift scanner · monthly refresh   │
@@ -32,7 +32,7 @@ An agentic operating system layer that turns natural language into structured wo
 └─────────────────────────────────────────────────────────────┘
 ```
 
-**54+ workflows · 9 Notion databases · 6 domains · 6 agents · 3 daily-use automations**
+**54+ workflows · 9 Notion databases · 6 domains · 5 agents · 3 daily-use automations**
 
 ---
 
