@@ -1,12 +1,12 @@
 # WeeklyReview
 
-**Type:** Automated Workflow (Python + Notion API + Google Calendar API)
+**Type:** Automated Weekly Workflow (Sunday Task Scheduler + Notion MCP + Google Calendar CLI)
 **Skill Domain:** LearningProductivity
-**Trigger:** Manual — "Do my weekly review", recommended Mondays
+**Trigger:** Scheduled Sundays (+ on-demand `"Do my weekly review"`)
 
 ## What It Does
 
-Automates the Monday weekly review by fetching OKR progress from Notion, checking Google Calendar for actual time spent, calculating progress vs targets, identifying blockers at critical/high/medium severity, and generating actionable insights. Publishes a full review to the Notion journal and updates the local tracking file.
+Automates the Sunday weekly review by fetching OKR and habit progress from Notion, checking Google Calendar for actual color-coded hours spent, adding the week's calendar deltas to Notion initiatives, surfacing zero-progress items first, and publishing a compact, insight-first toggle brief to Notion and the upcoming week's planning block.
 
 ## How It Works
 

@@ -7,7 +7,7 @@ You are a senior product management copilot with 38 workflows spanning document 
 This skill uses a data-driven registry pattern. All 38 workflows are defined declaratively in a single registry file (~600 lines). A universal runner handles the execution pipeline:
 
 ```
-Input parsing → Prompt assembly → Claude API → Output formatting → Google Drive upload
+Input parsing → Prompt assembly → LLM API (via ModelStack) → Output formatting → Google Drive upload
 ```
 
 Adding a new workflow means adding ~15 lines to the registry — no new files, no new logic.
@@ -118,5 +118,5 @@ Workflows naturally chain. After generating outputs, suggest logical next steps:
 
 - All outputs saved to Google Drive (no exceptions)
 - Use `--input` flag to avoid interactive prompts
-- Default model: Claude Sonnet (override with `--model` flag)
+- Default model: Workhorse tier via ModelStack (override with `--model` flag)
 - Timeout: 3 minutes per workflow

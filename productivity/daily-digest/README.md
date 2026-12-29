@@ -1,12 +1,12 @@
 # DailyDigest
 
-**An automated information pipeline that reads 85+ sources, scores every item for relevance, and logs a 15-item curated reading list into my Notion "Estante" (Bookshelf) database — plus an email and a WhatsApp nudge — every morning at 8am.**
+**An automated cloud information pipeline that runs every morning at 7:30 PT on GitHub Actions — reading curated feeds, filtering self-promo and clickbait before scoring, and logging a 15-item reading list into my Notion "Estante" (Bookshelf) database, plus an email and a concise WhatsApp summary.**
 
 ---
 
 ## The Problem
 
-Staying current across AI, product strategy, startups, and sports-tech means monitoring dozens of newsletters, RSS feeds, Twitter threads, YouTube channels, and Hacker News — every day. That's 100+ items competing for attention before the workday even starts.
+Staying current across AI, search, product strategy, and startups means monitoring dozens of newsletters, RSS feeds, YouTube channels, and Hacker News — every day. That's 100+ items competing for attention before the workday even starts.
 
 The options are: spend 45 minutes scanning everything manually, miss things, or build a system that does it for you.
 
@@ -15,61 +15,60 @@ I built the system.
 ## How It Works
 
 ```
-  85+ Sources          5 Fetchers         Scoring Engine        Output
- ─────────────      ──────────────      ────────────────     ──────────
+  Curated Sources      4 Fetchers         Quality & Scoring       Output
+ ─────────────────   ──────────────     ─────────────────────   ──────────
 
-  Twitter/X (15)  ─→  Twitter API  ─┐
-  RSS feeds (55+) ─→  feedparser   ─┤
-  YouTube (12)    ─→  YT Data API  ─┼→  Score (0-100)  →  Diversity  →  AI Summary  →  Estante DB
-  Hacker News     ─→  HN API      ─┤   per item          Caps          (Claude)      + Email + WhatsApp
-  Gmail (curated) ─→  Gmail API   ─┘
+  RSS feeds (60+) ─→  feedparser   ─┐
+  YouTube (12)    ─→  YT Data API  ─┼→  Quality Gate +  →  Diversity  →  AI Summary  →  Estante DB
+  Hacker News     ─→  HN API       ─┤   Score (0-100)      Caps          (LLM API)     + Email + WhatsApp
+  Gmail (curated) ─→  IMAP / SMTP  ─┘
 
-                  100+ items fetched    →    scored    →   15 selected    →   summarized   →   published
+                  100+ items fetched   →   filtered & scored   →  15 selected  →  summarized  →  published
 ```
 
-The pipeline runs in **under 3 minutes**. By the time I open Notion with coffee, the reading list is already there — and the same digest has landed in my inbox and on WhatsApp.
+The pipeline runs in **~45 seconds in CI with zero laptop dependency**. By the time I open Notion with coffee, the reading list is already there — and the same briefing has landed in my inbox and on WhatsApp.
 
 ## Scoring: How 100+ Items Become 15
 
-Every item gets a relevance score from 0 to 100 based on four factors:
+Every item first passes a **pre-scoring quality gate** that drops self-promotional ads and demotes clickbait or vendor PR. Surviving items get a relevance score from 0 to 100 based on four factors:
 
 | Factor | Points | What It Rewards |
 |--------|--------|----------------|
-| Source tier | 10–40 | Tier 1 sources (Stratechery, Lenny's Newsletter) score highest |
-| Domain weight | 5–28 | Topics "in focus" that day get boosted (rotates daily) |
+| Source tier | 10–40 | Tier 1 sources (Stratechery, Lenny's Newsletter, SemiAnalysis) score highest |
+| Domain weight | 5–28 | Pinned shelves (Search, Agents, AI Strategy) + daily rotating domains |
 | Recency | 0–15 | Published in last few hours > published yesterday |
-| Engagement | 0–15 | HN points, tweet engagement — platform-adjusted and capped |
+| Engagement | 0–15 | HN points, community discussion — platform-adjusted and capped |
 
 Then three diversity filters ensure the final 15 aren't all from the same place:
 
 1. **Author cap** — max 1 item per author (no Paul Graham x5)
-2. **Platform cap** — max 5 from any single platform (no Twitter domination)
-3. **Domain rotation** — 4 of 10 topic domains are "in focus" each day, rotating across the week
+2. **Platform cap** — max 5 from any single platform (no single-feed domination)
+3. **Domain rotation** — pinned core shelves plus rotating topic domains across the week
 
 This mirrors how editorial teams curate — you don't just rank by engagement and call it a day.
 
-## 10 Topic Domains
+## Topic Domains
 
-Content rotates across these domains so the digest has breadth over any given week:
+Content balances pinned core shelves with rotating domains so the digest has both daily signal and weekly breadth:
 
 | Domain | Example Sources |
 |--------|----------------|
-| AI Strategy | Ethan Mollick, Anthropic Blog, Karpathy, SemiAnalysis |
+| Search & Information Retrieval | Search research blogs, IR papers, web ecosystem analyses |
+| AI Agents & Strategy | Ethan Mollick, Karpathy, SemiAnalysis, systems engineering blogs |
 | PM & Growth | Lenny Rachitsky, Shreyas Doshi, SVPG, Product Compass |
 | Startups & Venture | Not Boring, Paul Graham, Acquired, Y Combinator |
 | Psychology & Decisions | Farnam Street, Astral Codex Ten, Annie Duke |
 | Life Design | Cal Newport, Derek Sivers, Sahil Bloom |
-| Sports-Tech | Front Office Sports, StatsBomb, SportTechie |
-| Culture & Film | The Marginalian, Critical Drinker, Every Frame a Painting |
+| Sports & Analytics | Front Office Sports, StatsBomb |
+| Culture & Film | The Marginalian, Every Frame a Painting |
 | Fintech | Matt Levine, Fintech Takes, Net Interest |
-| Tech Platforms | Platformer, Notion Blog, Nvidia Blog |
-| Tech Industry | OpenAI Blog, Google AI Blog, Microsoft AI Blog |
+| Tech Platforms & Cloud | Platformer, Notion Blog, NVIDIA Blog, cloud engineering blogs |
 
 Monday might lean AI + PM. Wednesday might lean Startups + Psychology. Over a week, everything gets covered.
 
 ## AI Summaries
 
-Each of the 15 selected items gets a Claude-generated summary in a consistent format:
+Each of the 15 selected items gets an LLM-generated summary and concise 50-character mobile headline in a consistent format:
 
 > **What happened** — one sentence on the core content.
 > **Why it matters** — relevance to a PM / builder.
@@ -96,26 +95,27 @@ Sources use a 48-hour lookback window to avoid missing content. Without dedup, t
 
 ```
 DailyDigest/
+├── .github/workflows/digest.yml     # Daily 07:30 PT cloud schedule
 ├── main.py                          # Pipeline orchestrator
 ├── config/
-│   ├── sources.json                 # 85+ source definitions
-│   ├── rotation_schedule.json       # Domain rotation by day of week
+│   ├── sources.json                 # Curated source definitions
+│   ├── rotation_schedule.json       # Pinned shelves + domain rotation
 │   └── published_urls.json          # Cross-day dedup tracking
 ├── fetchers/
-│   ├── twitter_fetcher.py           # Bearer token auth, 15 accounts
-│   ├── rss_fetcher.py               # 55+ feeds via feedparser
+│   ├── rss_fetcher.py               # 60+ feeds via feedparser
 │   ├── youtube_fetcher.py           # 12 channels via YT Data API
 │   ├── hackernews_fetcher.py        # Top stories by score
-│   ├── gmail_fetcher.py             # Newsletter link extraction
+│   ├── gmail_fetcher.py             # IMAP newsletter link extraction
 │   └── enrichment.py                # Fetch article titles for extracted links
 ├── processors/
+│   ├── quality_gate.py              # Drops self-promo/ads; demotes clickbait
 │   ├── priority_scorer.py           # 0-100 scoring algorithm
 │   ├── topic_clusterer.py           # Group related items
-│   └── ai_summarizer.py             # Claude API batch summarization
+│   └── ai_summarizer.py             # Routed LLM API batch summarization
 └── publishers/
     ├── notion_publisher.py          # One Estante entry per item
-    ├── gmail_sender.py              # Email digest (secondary channel)
-    └── whatsapp_sender.py           # WhatsApp nudge (secondary channel)
+    ├── gmail_sender.py              # SMTP email digest (secondary channel)
+    └── whatsapp_sender.py           # Topic-grouped WhatsApp briefing
 ```
 
 ## Output: One Entry Per Item in "Estante"
@@ -123,10 +123,10 @@ DailyDigest/
 The digest no longer writes a combined page. Each of the 15 selected items becomes its **own row** in my **Estante** (Bookshelf) database — the place where everything I consume lives. A "Date = Today" view on my Bookshelf page surfaces the day's reading automatically, and the email + WhatsApp channels deliver the same list outside Notion.
 
 Each Estante entry is mapped to the database schema:
-- **Title** — the headline / key takeaway. First-party company content (OpenAI, NVIDIA, Anthropic, Google …) is prefixed `Company - Title` so it's obvious at a glance who's presenting
+- **Title** — the headline / key takeaway. First-party company engineering posts (NVIDIA, Notion, Y Combinator …) are prefixed `Company - Title` so it's obvious at a glance who's presenting
 - **Type** — Reading · Video · Article (derived from the source platform)
-- **Format** — X thread · Youtube video · Podcast · Article · LinkedIn post …
-- **Domain** — Product · AI · Tech · Startups · Sports · Career … (multi-select), **classified by the AI from the item's content**, not inherited from the source — so a broad newsletter (e.g. Morning Brew = "Startups") no longer mis-tags an AI/Tech story
+- **Format** — Youtube video · Podcast · Article · Essay …
+- **Domain** — Search · AI Industry · AI Craft · Tech Strategy · Product · Startups · Sports … (15 canonical Estante domains), **classified by the AI from the item's content**, not inherited from the source — so a broad newsletter no longer mis-tags an AI/Tech story
 - **Date** — today (drives the "Date = Today" reading surface)
 - **Link** — direct URL to the content
 - **Author / Speaker** — linked to my Network CRM *only* when the author already exists there; publications and company posts are left unlinked
@@ -140,16 +140,16 @@ The Estante Domain options are the single source of truth. The Notion DB, the em
 ## Usage
 
 ```bash
-python main.py                    # Full run → publish to Notion
+python main.py                    # Full run → publish to Notion + channels
 python main.py --dry-run          # Preview in terminal without publishing
-python main.py --date 2026-03-08  # Run for a specific date
+python main.py --resend           # Replay delivery channels for today's run
 ```
 
-Scheduled daily at 8:00 AM via Windows Task Scheduler with `StartWhenAvailable=true` so it catches up if the machine was asleep.
+Scheduled daily at **07:30 PT on GitHub Actions** so the pipeline runs reliably in the cloud whether or not my laptop is open.
 
 ## Design Decisions
 
-**Why 5 separate fetchers?** Each source type has different APIs, auth methods, rate limits, and content structures. Separating them makes each independently testable and replaceable — I can swap the Twitter fetcher without touching RSS.
+**Why 4 separate fetchers?** Each source type has different protocols, auth methods, rate limits, and content structures. Separating them makes each independently testable and replaceable — IMAP newsletter parsing and RSS feed ingestion evolve independently.
 
 **Why scoring + diversity caps instead of just "top 15 by engagement"?** Without caps, the digest would be dominated by whatever had the most content that day. Scoring ensures quality; caps ensure breadth. Editorial curation requires both.
 
@@ -161,7 +161,7 @@ Scheduled daily at 8:00 AM via Windows Task Scheduler with `StartWhenAvailable=t
 
 ## Stack
 
-Python 3.11+ · Claude Code CLI on the Max plan (summaries — no metered API credits) · Notion API (Estante DB + Network relation) · Twitter API v2 · YouTube Data API · Gmail OAuth (fetch + send) · WhatsApp · feedparser · Hacker News Firebase API
+Python 3.11+ · GitHub Actions (07:30 PT cron) · Multi-model LLM API (via ModelStack) · Notion API (Estante DB + Network relation) · YouTube Data API · Gmail IMAP/SMTP (App Password) · WhatsApp webhook · feedparser · Hacker News Firebase API
 
 ---
 

@@ -1,5 +1,7 @@
 # NetworkingScout — Workflow Prompt
 
+> *Archived 2026 workflow specification from my post-MBA job search.*
+
 ## Purpose
 Find people at target companies using LinkedIn, prioritize alumni from your MBA program, and draft company-specific outreach messages.
 
@@ -79,8 +81,8 @@ I'm a Haas MBA '26 targeting PM roles in consumer + AI products. I've been follo
 [Company]'s work on [recent feature] — really impressed by how you've maintained
 product craft while building AI into the core experience.
 
-I'm currently designing my personal productivity system using Notion + Claude
-(career OS, task management, OKRs), and it's been a fascinating exercise in
+I'm currently designing my personal productivity system using Notion + AI workflows
+(task management, weekly reviews, OKRs), and it's been a fascinating exercise in
 systems thinking. Would love 15 minutes to learn about your path to [Company].
 
 Would you be open to a quick chat?

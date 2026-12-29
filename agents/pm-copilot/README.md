@@ -31,7 +31,7 @@ This skill operates across two layers:
 
 ## Design Decisions
 
-**Architecture:** Data-driven registry pattern. All 38 workflows are defined declaratively in a single registry file (~600 lines). A universal runner handles the execution pipeline: input parsing → prompt assembly → Claude API → output formatting → optional Google Drive upload.
+**Architecture:** Data-driven registry pattern. All 38 workflows are defined declaratively in a single registry file (~600 lines). A universal runner handles the execution pipeline: input parsing → prompt assembly → LLM API (routed via ModelStack) → output formatting → optional Google Drive upload.
 
 **Why this matters:** Adding a new workflow means adding ~15 lines to the registry — no new files, no new logic. This is the same pattern used in production workflow engines: declarative definitions + a universal executor.
 
@@ -45,7 +45,7 @@ This skill operates across two layers:
 
 ## Example Interaction
 
-**Input:** `"Write a PRD for a feature that lets users share highlights from GOPLAI to Instagram Stories"`
+**Input:** `"Write a PRD for a feature that lets users share match highlights from a sports analytics app to Instagram Stories"`
 
 **Output:** A structured PRD with problem statement, user segments, JTBD, proposed solution, success metrics, risks, and open questions — formatted and uploaded to Google Drive.
 

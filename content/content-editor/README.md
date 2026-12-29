@@ -6,7 +6,7 @@
 
 ## What It Does
 
-The editorial co-pilot for short-form LinkedIn video (face + screen-recording format). It reviews scripts and edits against an established standard, runs a structured quality gate before anything ships, inventories raw clips with format checks, produces pre-recording filename cards, and drafts bilingual responses to comments. It's the quality layer between "I have an idea" and "this is good enough to post."
+The editorial co-pilot for short-form LinkedIn and Instagram video (face, screen-recording, or PiP format). It reviews scripts and edits against an established standard, runs a structured quality gate before anything ships, inventories raw clips with format checks, produces pre-recording filename cards, and drafts bilingual responses to comments. It's the quality layer between "I have an idea" and "this is good enough to post."
 
 ## How It Works
 
@@ -22,7 +22,7 @@ The editorial co-pilot for short-form LinkedIn video (face + screen-recording fo
 | Content type | Format |
 |--------------|--------|
 | Face-dominant | Vertical 9:16 |
-| Screen-dominant (Notion, terminal, Claude Code) | Horizontal 16:9 |
+| Screen-dominant (Notion, terminal, IDE / agent CLI) | Horizontal 16:9 |
 | Picture-in-picture | Vertical 9:16 with zoomed screen |
 
 ## Design Decisions

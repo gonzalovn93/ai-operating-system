@@ -6,15 +6,15 @@
 
 ## What It Does
 
-Generates 12–20 content ideas per week by scanning curated sources, applying 7 theme-specific prompts, and routing ideas through a source classification system. Outputs to the Notion Content database as draft entries.
+Generates evidence-backed content ideas and Friday raw-material prep prompts by pulling live calendar, benchmark, and Notion signals, enforcing strict backlog (`≤20` open) and weekly (`≤4` new) caps, and running every candidate through a fail-closed editorial and employer-compliance gate (`CLEAR / HOLD / BLOCK`) before writing to the Notion Content database.
 
 ## How It Works
 
-1. **Source scanning:** Pulls recent content from configured sources (industry blogs, newsletters, trending topics)
-2. **Theme routing:** Each source maps to one of 7 content themes via `source_routing.yaml`
-3. **Idea generation:** Theme-specific prompts in `prompts/` generate ideas tailored to each theme
-4. **Deduplication:** Checks against existing ideas in the Content database
-5. **Output:** 12–20 new idea entries in Notion, each with a title, hook, theme tag, and source reference
+1. **Signal scanning:** Pulls lived-experience triggers from calendar blocks, published performance benchmarks, and curated feeds
+2. **Pillar routing:** Maps candidates across 5 active content pillars (Career stories, Product & Growth, Tech & AI, Productivity & Systems, Identity & LatAm)
+3. **Cap & compliance gate:** Enforces hard backlog/weekly volume caps so ideas don't pile up unpublished, and fails closed on any editorial or employer-boundary trigger
+4. **Friday prep mode:** Populates sharp raw-material interview questions into upcoming Notion rows due within 14 days so drafting always starts from real lived answers
+5. **Output:** High-signal, pre-vetted Backlog entries in Notion with every schema column populated
 
 ## Design Decisions
 

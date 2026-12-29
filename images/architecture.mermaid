@@ -1,38 +1,38 @@
 ---
-title: PM Toolkit — System Architecture
+title: AI Operating System — System Architecture
 ---
 
 graph TB
-    subgraph Input["User Input"]
+    subgraph Input["User & Scheduled Input"]
         NL["Natural Language Command"]
-        CLI["CLI Command (python main.py)"]
-        SCHED["Scheduled Trigger (cron)"]
+        CLI["Agentic CLI + MCP Dispatch"]
+        SCHED["GitHub Actions (Daily) + Task Scheduler (Weekly)"]
     end
 
     subgraph Routing["Chat Routing Layer"]
         SKILL["SKILL.md Router"]
-        MEM["MEMORY.md (Global Context)"]
+        MEM["MEMORY.md (Global Constitution)"]
     end
 
     subgraph Skills["Skill Domains"]
-        LP["LearningProductivity<br/>6 workflows"]
-        CV["ContentVoice<br/>8 modules"]
-        COS["CareerOS<br/>4 workflows"]
+        LP["LearningProductivity<br/>8 workflows"]
+        CV["ContentVoice<br/>6 modules"]
         PMT["PMToolkit<br/>38 workflows"]
-        JSA["Job Search Agent<br/>5 components"]
+        MS["ModelStack<br/>4 workflows"]
+        COS["CareerOS (Archived 2026)<br/>5 workflows"]
     end
 
     subgraph Agents["High-Context Agents"]
-        CS["Career Strategy"]
-        RS["Recruiting Strategist"]
-        PB["Personal Branding"]
-        PS["Positioning Strategist"]
         PC["PM Copilot"]
+        PB["Personal Branding"]
+        CS["Career Strategy (2026)"]
+        RS["Recruiting Strategist (2026)"]
+        PS["Positioning Strategist (2026)"]
     end
 
-    subgraph AI["AI Layer"]
-        CLAUDE["Claude API"]
-        GEMINI["Gemini (Images)"]
+    subgraph AI["AI Layer (ModelStack Routed)"]
+        LLM["Multi-Model LLMs<br/>(Flagship · Workhorse · Bulk)"]
+        VIS["Visual & Media Tooling<br/>(Pillow · ffmpeg · Image Gen)"]
     end
 
     subgraph Data["Data & Output Layer"]
@@ -40,7 +40,7 @@ graph TB
         GDRIVE["Google Drive"]
         GCAL["Google Calendar"]
         GSHEETS["Google Sheets"]
-        LOCAL["Local Files (PDF, MD)"]
+        LOCAL["Local Artifacts (PDF, MD, PNG)"]
     end
 
     subgraph Memory["Persistent Memory"]
@@ -53,25 +53,24 @@ graph TB
     CLI --> Skills
     SCHED --> LP
     SCHED --> CV
-    SCHED --> JSA
 
     SKILL --> Skills
     MEM --> SKILL
 
-    LP --> CLAUDE
-    CV --> CLAUDE
-    CV --> GEMINI
-    COS --> CLAUDE
-    PMT --> CLAUDE
-    JSA --> CLAUDE
+    LP --> LLM
+    CV --> LLM
+    CV --> VIS
+    COS --> LLM
+    PMT --> LLM
+    MS --> LLM
 
-    Agents --> CLAUDE
+    Agents --> LLM
 
-    CLAUDE --> NOTION
-    CLAUDE --> GDRIVE
-    CLAUDE --> LOCAL
+    LLM --> NOTION
+    LLM --> GDRIVE
+    LLM --> LOCAL
     LP --> GCAL
-    JSA --> GSHEETS
+    CV --> GSHEETS
     PMT --> GDRIVE
 
     Skills --> LEARN

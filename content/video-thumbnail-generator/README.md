@@ -12,7 +12,7 @@ LinkedIn doesn't let you change a thumbnail after publishing, so it has to be ri
 
 ![Example thumbnail](./example_thumbnail.png)
 
-*Generated from my "Claude + Notion" video — face pulled from the talking-head intro, screen from the Claude Code + Notion database moment, hook auto-fit to one line.*
+*Generated from my "Notion + AI Operating System" video — face pulled from the talking-head intro, screen from the agentic CLI + Notion database moment, hook auto-fit to one line.*
 
 ## How It Works
 
@@ -23,7 +23,7 @@ python thumbnail.py \
   --face-video   recording.mp4 --face-ss   00:00:06 \
   --screen-video recording.mp4 --screen-ss 00:00:40 \
   --hook  "I run my whole life in Notion + AI" \
-  --topic claude-notion
+  --topic notion-ai-os
 ```
 
 **Pipeline:**

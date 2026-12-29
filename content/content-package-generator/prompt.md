@@ -18,11 +18,11 @@ Generate complete LinkedIn content packages from a single idea: post + 7-slide c
 - `carousel_outline.json` — 7-slide structure with text + image prompts
 - `video_script.txt` — 45-second video script
 - `canva_specs.json` — Design templates and specs
-- `generated_images/` — AI-generated images (Gemini)
+- `generated_images/` — AI-generated slide visuals
 - `carousel_final/` — Composited carousel slides
 
 ### Cost
-~$0.87 per package (Claude text generation + Gemini image generation)
+~$0.87 per package (flagship text generation + image generation)
 
 ## Voice Guide (Non-Negotiable)
 
@@ -97,7 +97,7 @@ Never end with: call to action, "What do you think?", generic takeaway, inspirat
 
 Each slide includes:
 - Text content (max 40 words)
-- Image generation prompt (for Gemini)
+- Image generation prompt (for visual model)
 - Layout guidance (text position, visual style)
 
 ## Language Routing
@@ -128,9 +128,9 @@ python main.py --paste               # From raw notes
 ├── main.py                  # Orchestrator (3 modes)
 ├── voice_guide.md           # Editorial voice rules
 ├── generators/
-│   ├── post_generator.py    # LinkedIn post via Claude
+│   ├── post_generator.py    # LinkedIn post via writing LLM
 │   ├── carousel_generator.py # 7-slide structure
-│   ├── image_generator.py   # Gemini image generation
+│   ├── image_generator.py   # Multimodal image generation
 │   ├── compositor.py        # Image + text compositing
 │   └── video_script_generator.py
 ├── notion_sync.py           # Fetch idea + publish result

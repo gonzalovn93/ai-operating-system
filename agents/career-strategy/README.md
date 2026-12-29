@@ -1,6 +1,8 @@
 # Career Strategy Copilot
 
-**Type:** High-Context Agent (Layer 1)  
+> **Status: Archived 2026 Case Study.** Built and operated during my 2026 post-MBA job search; preserved here as a Layer 1 high-context agent design reference.
+
+**Type:** High-Context Agent (Layer 1 — Archived 2026)  
 **Domain:** Career decisions, offer evaluation, negotiation  
 
 ## What It Does
@@ -50,5 +52,3 @@ Operates like a combination of a senior product leader, MBA career strategist, a
 ## Prompt File
 
 → [`prompt.md`](./prompt.md)
-
-> **Note:** Add your redacted prompt file here. Remove any specific company names, manager names, compensation details, or immigration specifics.

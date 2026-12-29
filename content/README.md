@@ -22,7 +22,7 @@ End-to-end AI content pipeline — from ideation to published carousel to perfor
 
 **Output:**
 - 1 LinkedIn post written in my voice (not generic AI tone)
-- 7-slide editorial carousel with composited images (Gemini-generated)
+- 7-slide editorial carousel with composited visual assets
 - 45-second video script for short-form content
 - Total cost: ~$0.87 per package
 - Notion page updated: status moves from Backlog → Drafted

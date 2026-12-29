@@ -1,6 +1,8 @@
 # Personal Positioning Strategist
 
-**Type:** High-Context Agent (Layer 1)  
+> **Status: Archived 2026 Case Study.** Built and operated during my 2026 post-MBA job search; preserved here as a Layer 1 high-context agent design reference.
+
+**Type:** High-Context Agent (Layer 1 — Archived 2026)  
 **Domain:** Interview narratives, story tailoring, PM positioning  
 
 ## What It Does

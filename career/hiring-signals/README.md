@@ -1,6 +1,8 @@
 # HiringSignals
 
-**Type:** Human-in-the-loop Python Workflow (browser-driven)
+> **Status: Archived 2026 Case Study.** Part of my 2026 post-MBA job-search engine; preserved here as a human-in-the-loop filtering architecture reference.
+
+**Type:** Human-in-the-loop Python Workflow (Archived 2026)
 **Skill Domain:** CareerOS
 **Command:** `python main.py signals --people-search --step scan|rank|report`
 

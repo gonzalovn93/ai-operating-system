@@ -10,7 +10,7 @@ Turns Google Calendar into a time-accountability layer. It auto-classifies uncol
 
 ## How It Works
 
-1. **Tag:** `calendar_tagger` scans recent calendar events, classifies uncolored ones by keyword, and assigns a `colorId` so each event maps to a category (GoPlai, recruiting, training, etc.)
+1. **Tag:** `calendar_tagger` scans recent calendar events, classifies uncolored ones by keyword, and assigns a `colorId` so each event maps to one of 10 active categories (work, content, sport/health, mentoring, personal, life ops, etc.)
 2. **Aggregate:** `time_dashboard` reads the now-color-coded week and sums hours by category
 3. **Snapshot:** Saves a per-week JSON snapshot so time allocation is trackable over time
 4. **Publish:** Writes a formatted weekly breakdown to the Notion journal page

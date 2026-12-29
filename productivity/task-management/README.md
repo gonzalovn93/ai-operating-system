@@ -1,6 +1,6 @@
 # TaskManagement
 
-**Type:** Conversational Workflow (Claude Code + Google Calendar API)
+**Type:** Conversational Workflow (Agentic CLI + Google Calendar CLI)
 **Skill Domain:** LearningProductivity
 **Trigger:** Manual — "Schedule my week", "Block time for X"
 
@@ -12,8 +12,8 @@ Converts habits, goals, and priorities into scheduled time blocks in Google Cale
 
 ```
 User request  →  Parse activity  →  Apply energy rules  →  Check conflicts  →  Create events
-  "12h GOPLAI"    Type, duration     Peak/low times         Existing calendar    Google Calendar
-  "4 gym sessions" Block size         Optimal placement      MBA schedule         Color-coded
+  "6h Content"     Type, duration     Peak/low times         Existing calendar    Google Calendar
+  "4 gym sessions" Block size         Optimal placement      Work commitments     Color-coded (1-11)
 ```
 
 1. **Parse:** Extract activity type, time commitment, date range, and preferences
@@ -26,7 +26,7 @@ User request  →  Parse activity  →  Apply energy rules  →  Check conflicts
 
 - **Why energy-based scheduling?** 2 hours of deep work at 9am produces more than 4 hours at 2pm. Scheduling around energy patterns maximizes output per hour.
 - **Why block size limits?** Diminishing returns after 2 hours of deep work is well-documented. Enforcing this prevents "marathon" sessions that feel productive but aren't.
-- **Why conflict checking?** Without it, the system would double-book over MBA classes and existing commitments.
+- **Why conflict checking?** Without it, the system would double-book over work blocks and existing personal commitments.
 
 ## Architecture
 

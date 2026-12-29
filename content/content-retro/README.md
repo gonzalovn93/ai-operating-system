@@ -6,14 +6,14 @@
 
 ## What It Does
 
-Analyzes the performance of published LinkedIn content — identifying patterns in what works, what doesn't, and why. Produces actionable insights that feed back into the ideation and drafting process.
+Analyzes weekly published content performance across LinkedIn, Instagram, and X — syncing metrics back to the Notion Content database, a longitudinal Content Results tracker, and a formula-protected Google Sheets dashboard to surface what actually resonates.
 
 ## How It Works
 
-1. **Metrics pull:** Reads performance data from the Notion Content database (impressions, engagement, clicks)
-2. **Pattern detection:** Identifies correlations between content attributes (theme, format, hook type, posting time) and performance
-3. **Insight generation:** Produces a structured retrospective with top performers, underperformers, and hypotheses for why
-4. **Recommendations:** Suggests adjustments to content strategy based on the data
+1. **Multi-channel metrics sync:** Pulls weekly performance across active channels (impressions, watch time, saves, reactions, follower deltas)
+2. **Single-cell dashboard updates:** Syncs newly posted rows and follower counts to Notion and Google Sheets while protecting formula columns
+3. **Pattern detection:** Identifies correlations between pillar, format, hook structure, and retention/engagement
+4. **Recommendations:** Surfaces concrete experiments that feed directly into the next week's ideation and prep cycle
 
 ## Design Decisions
 

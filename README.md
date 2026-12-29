@@ -151,16 +151,13 @@ Real patterns discovered through building and operating the system:
 # Clone the repo
 git clone https://github.com/gonzalovn93/ai-operating-system.git
 
-# Install dependencies
-pip install -r requirements.txt
-
-# Configure environment variables (see .env.example)
+# Configure environment variables (reference template)
 cp .env.example .env
 ```
 
-**Required API keys:** `ANTHROPIC_API_KEY`, `NOTION_API_KEY`, Google OAuth credentials (Calendar, Drive, Sheets).
+**Core integrations (`.env.example`):** `LLM_API_KEY` (routed per task tier via ModelStack), `NOTION_API_KEY`, Google Workspace credentials (Calendar, Drive, Sheets).
 
-**Optional:** `TWITTER_BEARER_TOKEN` (DailyDigest), `GEMINI_API_KEY` (ContentVoice).
+**Optional:** `GMAIL_APP_PASSWORD` (DailyDigest IMAP/SMTP intake & morning briefing), `IMAGE_API_KEY` (visual generation).
 
 > **Note:** This repo contains the system architecture, skill definitions, and workflow documentation. Some workflows reference private Notion databases and API configurations — you'll need to set up your own. The architecture and patterns are fully portable.
 

@@ -1,6 +1,6 @@
 # QuarterlyOKRDesign
 
-**Type:** Conversational Workflow (Claude Code + Notion API)
+**Type:** Conversational Workflow (Agentic CLI + Notion MCP)
 **Skill Domain:** LearningProductivity
 **Trigger:** Manual — "Plan my Q[N] OKRs", end of quarter
 
@@ -17,9 +17,9 @@ Review last Q  →  Identity check  →  Pillar allocation  →  Design OKRs  �
 ```
 
 1. **Review:** Assess previous quarter — what worked, what didn't, key learnings
-2. **Identity:** Validate that proposed OKRs reinforce core identity (founder, product leader, learner)
+2. **Identity:** Validate that proposed OKRs reinforce core identity pillars (product leader, voice, athlete, personal life)
 3. **Allocate:** Distribute available hours across pillars based on priorities
-4. **Design:** Create 1 Objective per pillar with 2-4 measurable Key Results each
+4. **Design:** Apply the canonical quarter page template first, then separate measurable **Key Results** (outcomes) from controllable **Habits / Initiatives** (weekly inputs)
 5. **Milestones:** Add hitos (checkpoints) for mid-quarter tracking
 6. **Sanity check:** Verify capacity, dependencies, risks, and optionality
 7. **Create:** Push OKR entries to Notion database

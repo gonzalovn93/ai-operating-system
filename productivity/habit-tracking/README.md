@@ -12,13 +12,13 @@ Bridges the gap between Google Calendar time blocks and Notion initiative tracki
 
 ```
 Method A (Auto):                              Method B (Manual):
-Calendar events  →  Keyword match  →  Update    User input  →  Parse  →  Update
-  Last 7 days       Initiative map    Notion      "2h GOPLAI"   Amount    Notion
-                                                                Initiative
+Calendar events  →  Keyword match  →  Update    User input   →  Parse   →  Update
+  Last 7 days       Initiative map    Notion      "2h Content"   Amount     Notion
+                                                                 Initiative
 ```
 
-1. **Calendar sync:** Read last week's events, match to initiatives by keyword (e.g., "GOPLAI Deep Work" → "Dedicar 10h a la semana GOPLAI")
-2. **Manual input:** Parse natural language ("I did 2 hours of GOPLAI") to extract amount and initiative
+1. **Calendar sync:** Read last week's events, match to initiatives by color/keyword, and **add** the week's delta to prior Notion values
+2. **Manual input:** Parse natural language ("I did 2 hours of writing") to extract amount and initiative
 3. **Corrections:** Detect correction language ("actually only 4x") and set absolute values instead of adding
 4. **Update:** Push new progress to Notion Initiatives database
 5. **Summary:** Show before/after progress with percentage changes

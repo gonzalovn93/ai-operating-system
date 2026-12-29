@@ -1,6 +1,8 @@
 # NetworkingScout
 
-**Type:** Automated Python Workflow  
+> **Status: Archived 2026 Case Study.** Part of my 2026 post-MBA job-search & alumni-networking engine; preserved here as a workflow-architecture reference.
+
+**Type:** Automated Python Workflow (Archived 2026)  
 **Skill Domain:** CareerOS  
 **Command:** `python main.py scout`  
 

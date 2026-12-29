@@ -1,6 +1,8 @@
 # RelationshipNurture
 
-**Type:** Automated Python Workflow
+> **Status: Archived 2026 Case Study.** Built during my 2026 post-MBA networking pipeline; preserved here as a CRM cadence and human-in-the-loop workflow reference.
+
+**Type:** Automated Python Workflow (Archived 2026)
 **Skill Domain:** CareerOS
 **Command:** `python main.py nurture`
 

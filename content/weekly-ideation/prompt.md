@@ -119,7 +119,7 @@ Tag distribution: AI (4), PM (3), Career (2), Productivity (2), ...
 01_WeeklyIdeation/
 ├── main.py                    # Orchestrator
 ├── scan_sources.py            # Source fetching
-├── generate_ideas.py          # Claude API idea generation
+├── generate_ideas.py          # Routed LLM API idea generation
 ├── notion_publisher.py        # Publish to Content DB
 ├── linkedin_metrics.py        # Daily metrics fetch
 ├── config/

@@ -31,8 +31,8 @@ stale**, including:
 - An image model superseded by one that was **better on both leaderboards and half
   the price** — 12 files, one find-and-replace
 - A video model sitting **240 Elo behind** a frontier option that also cost less
-- Every Anthropic call billing prepaid API credits while a subscription sat unused
-  for automation — which is what had actually been breaking pipelines, not model
+- Every automated run billing metered API credits while an included workspace tier sat unused
+  for batch jobs — which is what had actually been breaking pipelines, not model
   choice
 
 ## How a decision gets made
@@ -60,8 +60,8 @@ $ python registry/scan_models.py
 23 deprecated · 103 stale · 53 current (180 references total)
 
 ## content-pipeline
-  [  STALE   ] gemini-3-pro-image  ×11
-               -> gemini-3.1-flash-image (Nano Banana 2)
+  [  STALE   ] image-gen-pro-v1  ×11
+               -> image-gen-flash-v2
                why: higher Elo on BOTH t2i (1261 vs 1223) and editing
                     (1248 vs 1240) at HALF the price ($67 vs $134/1k)
 ```
@@ -71,8 +71,8 @@ marked hands-off — reported, never swept into a batch fix.
 
 **Pick (runs on command):**
 
-> **Use:** `claude-fable-5` — #1 creative writing; this output *is* the voice
-> **Fallback:** `claude-sonnet-5` if the volume gets high
+> **Use:** `tier-a-writing` (flagship writing model) — #1 editorial quality; this output *is* the voice
+> **Fallback:** `tier-b-workhorse` if the volume gets high
 > **Cost:** ~$0.30 per post
 
 ## What changed after the first pass

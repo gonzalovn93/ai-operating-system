@@ -1,6 +1,6 @@
 # LearningCapture
 
-**Type:** Conversational Workflow (Claude Code)
+**Type:** Conversational Workflow (Agentic CLI + Notion MCP)
 **Skill Domain:** LearningProductivity
 **Trigger:** Manual — "I learned X from Y"
 

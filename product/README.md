@@ -4,7 +4,7 @@
 
 ## Workflows
 
-These run through PM Copilot (Claude Project) or directly via `python main.py {workflow}`:
+These run through PM Copilot (Persistent Workspace) or directly via `python main.py {workflow}`:
 
 | Category | Workflows | Examples |
 |----------|-----------|---------|
@@ -35,8 +35,8 @@ These run through PM Copilot (Claude Project) or directly via `python main.py {w
 
 ## How it works
 
-38 workflows registered in a declarative registry (`registry.py`). A single runner pipeline reads the workflow definition, applies the appropriate prompt template, calls Claude API, and outputs to Google Drive (with `--gdrive` flag) or terminal. All workflows share the same philosophy: problem-first, metrics-driven, challenge assumptions.
+38 workflows registered in a declarative registry (`registry.py`). A single runner pipeline reads the workflow definition, applies the appropriate prompt template, calls the routed LLM API, and outputs to Google Drive (with `--gdrive` flag) or terminal. All workflows share the same philosophy: problem-first, metrics-driven, challenge assumptions.
 
 ## Stack
 
-Python · Claude API · Google Drive OAuth · Markdown
+Python · Multi-model LLM APIs (via ModelStack) · Google Drive OAuth · Markdown

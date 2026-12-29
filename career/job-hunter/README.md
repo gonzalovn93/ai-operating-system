@@ -1,6 +1,8 @@
 # JobHunter
 
-**Type:** Automated Python Workflow
+> **Status: Archived 2026 Case Study.** Part of my 2026 post-MBA job-search engine; preserved here as a review-first sourcing architecture reference.
+
+**Type:** Automated Python Workflow (Archived 2026)
 **Skill Domain:** CareerOS
 **Command:** `python main.py hunt` · `python main.py sweep`
 

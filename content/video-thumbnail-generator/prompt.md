@@ -1,6 +1,6 @@
 # VideoThumbnailGenerator — Spec / Prompt
 
-The specification the script implements. Attach to a Claude Code session to generate or evolve LinkedIn video thumbnails.
+The specification the script implements. Attach to an agentic CLI session to generate or evolve LinkedIn video thumbnails.
 
 ---
 
@@ -18,7 +18,7 @@ One job: make a senior PM, founder, or operator stop scrolling and tap play. Pro
 ## Layout (locked template)
 
 - **Face — left ~30%.** A still from the talking-head footage, chest up, well-lit, looking at or near the camera. Rounded + softly feathered edge; no hard rectangle border.
-- **Screen — right ~55%.** A real screenshot of the key screen moment (Notion, terminal, Claude, etc.), tilted 2–3° with a subtle drop shadow. Legible as a signal, not readable.
+- **Screen — right ~55%.** A real screenshot of the key screen moment (Notion, terminal, IDE, etc.), tilted 2–3° with a subtle drop shadow. Legible as a signal, not readable.
 - **Hook — bottom, full width.** One line, 6–8 words max. Bold clean sans-serif (Inter Black). White with a soft dark shadow (or a dark semi-transparent pill). Legible at 400 px wide.
 - **Background.** Dark navy / near-black (`#1a1a2e` / `#0f0f1a`) or a subtle gradient. Not pure black, not white. Clean — no patterns or textures.
 
