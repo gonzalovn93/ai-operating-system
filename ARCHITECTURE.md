@@ -137,15 +137,21 @@ Each skill accumulates a `LEARNINGS.md` file — real patterns discovered throug
 
 This file is read by the skill on every execution, so the system genuinely improves over time.
 
-### MEMORY.md — The Global Context
+### Global Constitution + On-Demand Memory (`MEMORY.md` & `AGENTS.md`)
 
-A single global constitution / memory index is auto-loaded into every agent session. It contains:
-- Master index of all skills and their locations
-- Database IDs and property mappings
-- Cross-skill conventions (naming, error handling, output formats)
-- Global patterns that apply everywhere
+Instead of loading every database schema, project history, and deploy rule into every session, context is split across three tiers:
 
-This is the closest thing to institutional knowledge in a prompt-based system.
+1. **Always-on Global Constitution:** Compact cross-cutting invariants only (working style, safety boundaries, compliance guardrails, and pointers to deep references).
+2. **Per-Workspace `AGENTS.md`:** Repo- or domain-specific build commands, deploy traps, and production invariants loaded only inside that workspace.
+3. **On-Demand Reference Index (`memory/INDEX.md`):** Database schemas, color mappings, and historical notes read only when a task actually touches that domain.
+
+### Harness Governance & Periodic Ablation (2027 Pattern)
+
+Agent harnesses accumulate silent overhead over time — duplicated rules, overlapping skills, stale memory notes, and unused plugins that overflow prompt budgets and evict core tools. Running periodic harness ablations keeps the system fast and predictable:
+
+- **Global vs. Workspace-Scoped Skills:** Keep daily cross-domain workflows global; scope single-project or domain-only toolkits (such as a 38-framework PM toolkit or a publication-specific content machine) to `.agents/skills/` inside their owning workspace.
+- **Consolidate Narrow Overlapping Skills:** Merge small sub-format skills into their parent domain skill (e.g., short-form scripts inside the video editor skill; visual utilities under one brand-visuals skill) so trigger routing stays unambiguous.
+- **Prune Always-On Context:** Move static lookup tables (database schemas, color tables, per-repo deploy guards) out of global always-on rules into on-demand skills and per-repo `AGENTS.md` files, and archive retired memory notes instead of letting them compete with current rules.
 
 ---
 

@@ -142,6 +142,7 @@ Real patterns discovered through building and operating the system:
 - **Scheduled tasks on laptops:** Windows Task Scheduler requires `DisallowStartIfOnBatteries=false` and `StartWhenAvailable=true`, or tasks silently fail on battery power.
 - **URL-encoded OAuth tokens:** Some flows return encoded tokens. Always decode with `urllib.parse.unquote()`.
 - **Calendar as source of truth:** Color-coded calendar events map to OKR categories. Weekly reviews pull actual hours from Google Calendar and compare against initiative targets — the calendar is the accountability layer.
+- **Context-budget ablation:** Plugin and skill sprawl silently evicts core skills from prompt budgets. Keeping always-on rules minimal (pointers instead of verbatim lookup tables), scoping domain-only skills to workspace `.agents/skills/`, and periodically archiving retired memory notes prevents drift and context bloat.
 
 ---
 
