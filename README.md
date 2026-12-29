@@ -2,7 +2,7 @@
 
 **I don't use AI as a chatbot. I use it as infrastructure.**
 
-An operating system layer that turns natural language into structured workflows — across career, content, product, and productivity. Built on Claude Code, backed by Notion, scheduled with cron.
+An agentic operating system layer that turns natural language into structured workflows — across productivity, content, product, and model governance (plus an archived 2026 career-search case study). Built on local skill routers, Notion, Google Workspace, GitHub Actions, and scheduled automations.
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -48,7 +48,7 @@ The result: an operating system layer on top of tools you already have (Notion, 
 
 ## Architecture
 
-Five domains, each with its own workflows, databases, and instruction files. A chat routing layer connects them so everything runs from a single Claude Code session.
+Six domains, each with its own workflows, databases, and instruction files. A chat routing layer connects them so everything runs from a single agentic workspace session.
 
 > [Full architecture deep dive →](./ARCHITECTURE.md)
 
@@ -56,26 +56,26 @@ Five domains, each with its own workflows, databases, and instruction files. A c
 
 ## What's Inside
 
-| Domain | What it covers | Key workflows | Count |
-|--------|---------------|---------------|-------|
-| [**Career**](./career) | Job scanning, networking, nurture, applications, pipeline strategy | JobHunter, NetworkingScout, ApplicationBlitz, RelationshipNurture | 4 |
-| [**Content**](./content) | Voice-driven posts, carousels, ideation, retro, video editing, thumbnails, short-form scripts | ContentPackageGenerator, WeeklyIdeation, ContentEditor, VideoThumbnailGenerator, Byte | 6 |
-| [**Product**](./product) | PRDs, OKRs, case studies, competitive analysis, board decks | 38 PM workflows via PMToolkit | 38 |
-| [**Productivity**](./productivity) | Daily digests, learning capture, meeting-note sync, time tracking | DailyDigest, GranolaSync, TimeTracking, WeeklyReview | 8 |
-| [**Agents**](./agents) | High-context copilots with persistent memory and judgment | Career Strategy, PM Copilot, Intel Agent | 6 |
-| [**Models**](./models) | Which model runs which job — picked deliberately, audited monthly | Pick, Audit, Refresh, Decide · [open source](https://github.com/gonzalovn93/model-stack) | 4 |
+| Domain | What it covers | Key workflows | Status |
+|--------|---------------|---------------|--------|
+| [**Productivity**](./productivity) | Cloud daily digests, learning capture, meeting-note sync, weekly OKR & time reviews | DailyDigest, GranolaSync, TimeTracking, WeeklyReview | Active (8) |
+| [**Content**](./content) | Voice-driven posts, ideation, weekly analytics retro, video editing, thumbnails, short-form scripts | WeeklyIdeation, ContentRetro, ContentEditor, VideoThumbnailGenerator, Byte | Active (6) |
+| [**Product**](./product) | PRDs, OKRs, case studies, competitive analysis, board decks | 38 PM workflows via PMToolkit | Active (38) |
+| [**Models**](./models) | Which model runs which job — picked deliberately, audited monthly | Pick, Audit, Refresh, Decide · [open source](https://github.com/gonzalovn93/model-stack) | Active (4) |
+| [**Agents**](./agents) | High-context copilots with persistent memory and judgment | PM Copilot, Personal Branding (+ archived 2026 career prompts) | Active / Archived (5) |
+| [**Career**](./career) | 2026 post-MBA job-search engine: sourcing, networking, nurture, tailored applications | JobHunter, NetworkingScout, ApplicationBlitz, RelationshipNurture, HiringSignals | Archived (2026 Case Study) |
 
 ### Agents
 
-These aren't generic prompts — they're Claude Projects with persistent identity, operating style, and constraints. They behave like senior teammates who have context on everything.
+These aren't generic prompts — they're high-context agent workspaces with persistent identity, operating style, and constraints. They behave like senior teammates who have context on everything.
 
-| Agent | What It Does |
-|-------|-------------|
-| [Career Strategy](./agents/career-strategy/) | Parallel process management, offer evaluation, decision framing |
-| [Recruiting Strategist](./agents/recruiting-strategist/) | Company targeting, pipeline sequencing, risk-balanced strategy |
-| [Personal Branding](./agents/personal-branding/) | Website, LinkedIn, and content as a coordinated system |
-| [Positioning Strategist](./agents/positioning-strategist/) | Interview narratives, company-specific story tailoring |
-| [PM Copilot](./agents/pm-copilot/) | Product thinking partner — PRD review, tradeoff analysis, strategy critique |
+| Agent | What It Does | Status |
+|-------|-------------|--------|
+| [PM Copilot](./agents/pm-copilot/) | Product thinking partner — PRD review, tradeoff analysis, strategy critique | Active |
+| [Personal Branding](./agents/personal-branding/) | Website, LinkedIn, and content as a coordinated system | Active |
+| [Career Strategy](./agents/career-strategy/) | Parallel process management, offer evaluation, decision framing | Archived (2026) |
+| [Recruiting Strategist](./agents/recruiting-strategist/) | Company targeting, pipeline sequencing, risk-balanced strategy | Archived (2026) |
+| [Positioning Strategist](./agents/positioning-strategist/) | Interview narratives, company-specific story tailoring | Archived (2026) |
 
 ---
 
@@ -83,22 +83,21 @@ These aren't generic prompts — they're Claude Projects with persistent identit
 
 The three automations I run consistently:
 
-- **Every morning:** DailyDigest aggregates 85+ sources (Twitter, RSS, YouTube, Hacker News, Gmail newsletters), scores and clusters them by relevance, generates AI summaries, and appends a curated digest to my Notion journal. I scan it over coffee instead of scrolling feeds.
+- **Every morning (cloud):** DailyDigest runs on GitHub Actions, aggregating curated RSS, YouTube, Hacker News, and newsletter feeds, scoring and clustering them by relevance, generating AI summaries, and publishing a curated briefing to Notion so I scan signal over coffee instead of scrolling feeds.
 
-- **Every week:** `"Find PM jobs"` — JobHunter scrapes 18 target companies across 6 ATS platforms, deduplicates against existing entries, scores for fit, and populates my Applications database in Notion.
+- **Every Sunday (automated):** WeeklyReview and WeeklyOps pull OKR and habit progress from Notion, categorize Google Calendar time blocks by color, compute hour deltas against quarterly targets, and write focused briefs for the week ahead.
 
-- **On demand:** `"Create the post for [title]"` — ContentPackageGenerator takes a content idea from my Notion backlog and produces a LinkedIn post, 7-slide editorial carousel with composited images, and a 45-second video script — all in my voice, for ~$0.87 per package. I don't just plan content with this system — I *generate* it: posts, carousels, scripts, and now video thumbnails come out finished and on-brand.
+- **Every week (on demand + Monday sync):** Content workflows turn lived experience into platform-native drafts (checked against strict voice and editorial rules), preflight and quality-gate short-form videos, generate branded 1920×1080 thumbnails, and sync weekly performance metrics back to Notion and Google Sheets.
 
-The rest activates when needed:
+Additional workflows activate on demand:
 
-- `"Find people at Anthropic"` — NetworkingScout scores contacts by Berkeley affinity and suggests outreach.
-- `"Who do I need to follow up with?"` — RelationshipNurture surfaces overdue contacts on a per-relationship cadence and drafts context-aware follow-ups.
-- `"Generate materials for [job]"` — ApplicationBlitz creates a tailored resume + cover letter.
+- `"I learned X from Y"` — LearningCapture logs structured takeaways to Notion with zero friction.
+- `"Sync my Granola notes"` — GranolaSync turns meeting transcripts into structured Notion toggles.
 - `"Write a PRD for X"` — PMToolkit generates any of 38 PM documents and saves to Google Drive.
-- `"Do my weekly review"` — WeeklyReview pulls OKR progress from Notion, checks calendar hours against targets, identifies blockers, and publishes the analysis.
-- `"Generate a thumbnail for my video"` — VideoThumbnailGenerator turns a raw recording into a branded 1920×1080 LinkedIn thumbnail from a couple of timestamps — face frame + screen frame + a one-line hook, composited into a consistent layout.
+- `"Audit my models"` — ModelStack scans projects for stale or deprecated model IDs against monthly benchmarks.
+- `"Generate a thumbnail for my video"` — VideoThumbnailGenerator composites a face frame, screen frame, and hook into a consistent 1920×1080 layout.
 
-I don't open 5 different tools. I open Claude Code and speak in commands.
+I don't juggle 5 disconnected tools — I open my workspace and dispatch structured workflows in plain language.
 
 ---
 
@@ -122,14 +121,13 @@ I don't open 5 different tools. I open Claude Code and speak in commands.
 
 | Component | Technology |
 |-----------|-----------|
-| AI Engine | Claude API (Anthropic) |
-| Image Generation | Gemini |
-| Thumbnails / Image Compositing | Pillow (PIL) + ffmpeg + Inter |
-| Runtime | Claude Code + Python 3.11+ |
-| Database | Notion API (raw httpx — the SDK is incomplete) |
-| Document Output | Google Drive (OAuth), reportlab (PDF) |
-| Scheduling | System scheduler (cron / Windows Task Scheduler) |
-| Content Tracking | LinkedIn CSV export + fuzzy matching import |
+| AI Layer | Multi-model LLMs (routed per task tier via ModelStack) |
+| Visuals / Video Tooling | Pillow (PIL) + ffmpeg + headless HTML-to-PNG/PDF |
+| Runtime | Local agentic CLI + Python 3.11+ |
+| Database | Notion API / MCP (9 interconnected databases) |
+| Document & Calendar Output | Google Workspace (Calendar, Drive, Sheets, Slides), reportlab (PDF) |
+| Scheduling | GitHub Actions (cloud daily jobs) + Windows Task Scheduler (local weekly jobs) |
+| Content Tracking | Analytics exports + automated Notion & Google Sheets sync |
 
 ---
 
@@ -170,13 +168,13 @@ cp .env.example .env
 
 ## About
 
-I'm **Gonzalo Vasquez** — Product Manager, founder, and builder. 9.5 years of PM experience across consumer tech, ads, and fintech (Rappi, Intuit). MBA from Berkeley Haas, and co-founder of [GOPLAI](https://letsgoplai.com), an AI-powered sports-tech platform.
+I'm **Gonzalo Vasquez** — Product Manager at Google (Search), previously PM across consumer tech, ads, and fintech (Rappi, Intuit). Berkeley Haas MBA '26, and former co-founder of GOPLAI (2024–2026).
 
-Notion power user — 9 interconnected databases (Tasks, Learnings, Journal, Content, Applications, Companies, Network, Key Results, Habits) form the persistent layer this entire system runs on. Every workflow reads from and writes to Notion via the API.
+Notion power user — 9 interconnected databases (Tasks, Learnings, Journal, Content, Applications, Companies, Network, Key Results, Habits) form the persistent layer this system runs on. Every workflow reads from and writes to Notion via the API/MCP.
 
-This system is how I operate.
+*The opinions and personal workflows documented here are my own, not those of my employer.*
 
-[Website](https://gonzavasquez.vercel.app) · [LinkedIn](https://linkedin.com/in/gonzalovasquezd)
+[Website](https://gonzavasquez.vercel.app) · [LinkedIn](https://linkedin.com/in/gonzalov93)
 
 ---
 

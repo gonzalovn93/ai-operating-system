@@ -1,6 +1,8 @@
 # Career
 
-An AI-powered recruiting engine that runs a real job search end-to-end — from finding roles and people, to reaching the right person on the right channel, to tailoring materials, to measuring what actually converts.
+> **Status: Archived 2026 Case Study.** Built and operated during my 2026 post-MBA job search; preserved here as an architecture and systems-design reference.
+
+An AI-powered recruiting engine that ran a real job search end-to-end — from finding roles and people, to reaching the right person on the right channel, to tailoring materials, to measuring what actually converted.
 
 It started as four standalone workflows. It's now a single operating model: **every opportunity is worked from multiple sources, through parallel actions, on the best available channel** — with humans approving before anything is sent.
 
@@ -52,7 +54,7 @@ flowchart TD
 
     subgraph M1["🔴 Active"]
         direction TB
-        M1a[Open roles I'm pursuing now]
+        M1a[Active roles during the search]
         M1b[Fast, high-touch, deadline-driven]
     end
 
@@ -121,7 +123,7 @@ A **role-type multiplier** further weights each opportunity by archetype (e.g. g
 
 ## Stack
 
-Python · Claude API · Notion API · Gmail (draft-only) · reportlab (PDF) · scheduled automations
+Python · LLM APIs · Notion API · Gmail (draft-only) · reportlab (PDF) · scheduled automations
 
 ---
 

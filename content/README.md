@@ -6,12 +6,12 @@ End-to-end AI content pipeline — from ideation to published carousel to perfor
 
 | Workflow | Trigger | What It Produces | Status |
 |----------|---------|------------------|--------|
-| [**ContentPackageGenerator**](./content-package-generator/) | `"Create the post for [title]"` | LinkedIn post + 7-slide carousel + video script | ✅ Active |
-| [**WeeklyIdeation**](./weekly-ideation/) | Weekly | Content ideas from 80+ sources aligned with voice strategy | ✅ Active |
-| [**ContentRetro**](./content-retro/) | Weekly | Post performance analysis, pattern insights, improvement recs | ✅ Active |
+| [**WeeklyIdeation**](./weekly-ideation/) | Weekly | Evidence-backed content ideas aligned with voice & channel rules | ✅ Active |
+| [**ContentRetro**](./content-retro/) | Weekly | Multi-channel post performance analysis, pattern insights, metrics sync | ✅ Active |
 | [**ContentEditor**](./content-editor/) | `"Review my video script"` | Script/edit review, 12-point quality gate, clip inventory | ✅ Active |
 | [**VideoThumbnailGenerator**](./video-thumbnail-generator/) | `"Generate a thumbnail for my video"` | Branded 1920×1080 LinkedIn video thumbnail (face + screen + hook) | ✅ Active |
 | [**Byte**](./byte/) | `"Byte sobre [news/idea]"` | Recordable 20–40s Spanish short-form video script (IG/TikTok) from a news item or idea | ✅ Active |
+| [**ContentPackageGenerator**](./content-package-generator/) | `"Create the post for [title]"` | LinkedIn post + 7-slide carousel + video script (evolved into modular voice & visual skills) | 📦 Legacy / Modularized |
 
 ## Example
 
@@ -29,10 +29,8 @@ End-to-end AI content pipeline — from ideation to published carousel to perfor
 
 ## How it works
 
-ContentPackageGenerator fetches the content idea from the Notion backlog, applies a voice guide (tone, structure, vocabulary rules), generates the post via Claude, creates carousel slides, generates images via Gemini, and composites them. Everything writes back to the same Notion page. WeeklyIdeation scans 80+ sources for theme-aligned ideas. ContentRetro analyzes LinkedIn metrics to surface what's working. VideoThumbnailGenerator turns a raw video into a branded, publish-ready thumbnail from a couple of timestamps — face frame, screen frame, and a one-line hook composited into a consistent layout.
-
-This is the same system at work for content *generation*, not just planning: ideas in, finished posts, carousels, scripts, and thumbnails out — all in one voice.
+Modular content skills enforce strict editorial voice and channel rules, stage drafts and media without auto-publishing, preflight and quality-gate short-form videos, and composite branded thumbnails. WeeklyIdeation surfaces evidence-backed topics aligned with active pillars, and ContentRetro syncs weekly analytics back to Notion and Google Sheets to show what actually resonates.
 
 ## Stack
 
-Claude API · Gemini · Python · LinkedIn metrics CSV · Notion API
+Multi-model LLMs · Python · Pillow / ffmpeg · Notion API · Buffer (drafts only) · Google Drive & Sheets

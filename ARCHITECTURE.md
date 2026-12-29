@@ -8,7 +8,7 @@ The AI Operating System is structured as a 4-layer system, inspired by how produ
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│  Layer 1: High-Context Agents (Claude Projects)     │
+│  Layer 1: High-Context Agents (Persistent Workspaces)│
 │  Strategy, judgment, iteration, critique             │
 │  ↕ Persistent memory across sessions                │
 ├─────────────────────────────────────────────────────┤
@@ -30,7 +30,7 @@ The AI Operating System is structured as a 4-layer system, inspired by how produ
 
 **When to use:** Tasks requiring memory of past work, iterative reasoning, judgment, and critique.
 
-These agents live as Claude Projects with persistent instructions. They know my background, goals, constraints, and operating style. They behave like senior PM teammates who have context on everything.
+These agents live as persistent instruction workspaces with explicit rules and memory. They know my background, goals, constraints, and operating style. They behave like senior PM teammates who have context on everything.
 
 | Agent | Domain | Key Capability |
 |-------|--------|---------------|
@@ -119,13 +119,13 @@ skill-name/
 
 ### SKILL.md — The Router
 
-Every skill has a `SKILL.md` file that Claude Code reads at session start. It defines:
+Every skill has a `SKILL.md` file that the agent runtime reads at session start. It defines:
 - What natural language triggers map to which workflow
 - What context the skill needs to operate
 - What databases it reads from and writes to
 - What the expected output format is
 
-This is the UX layer of the system. It's what makes Claude Code feel like a specialized tool rather than a general chatbot.
+This is the UX layer of the system. It's what makes a local coding/agent CLI feel like a specialized operating system rather than a general chatbot.
 
 ### LEARNINGS.md — The Memory
 
@@ -139,7 +139,7 @@ This file is read by the skill on every execution, so the system genuinely impro
 
 ### MEMORY.md — The Global Context
 
-A single `MEMORY.md` file is auto-loaded into every Claude Code session. It contains:
+A single global constitution / memory index is auto-loaded into every agent session. It contains:
 - Master index of all skills and their locations
 - Database IDs and property mappings
 - Cross-skill conventions (naming, error handling, output formats)
@@ -159,15 +159,15 @@ User Command (natural language)
         │
         ├──→ Python Workflow (automated)
         │         │
-        │         ├──→ External APIs (job boards, LinkedIn, RSS)
-        │         ├──→ Claude API (analysis, generation)
-        │         ├──→ Notion API (read/write databases)
-        │         └──→ Google APIs (Drive, Calendar, Sheets)
+        │         ├──→ External APIs (feeds, analytics, calendars)
+        │         ├──→ LLM APIs (analysis, generation, summarization)
+        │         ├──→ Notion API / MCP (read/write databases)
+        │         └──→ Google Workspace (Drive, Calendar, Sheets)
         │
         └──→ Agent/Prompt (conversational)
                   │
-                  ├──→ Claude API (reasoning, critique)
-                  └──→ Notion API (context retrieval)
+                  ├──→ LLM Reasoning (critique, synthesis)
+                  └──→ Notion / Local Memory (context retrieval)
         │
         ▼
    Output (Notion page, PDF, Google Doc, terminal)
@@ -181,42 +181,37 @@ User Command (natural language)
 ## Integration Map
 
 ```
-                    ┌──────────────┐
-                    │  Claude Code │
-                    │  (Runtime)   │
-                    └──────┬───────┘
-                           │
-              ┌────────────┼────────────┐
-              │            │            │
-     ┌────────▼──┐  ┌─────▼─────┐  ┌──▼────────┐
-     │  Claude   │  │  Notion   │  │  Google   │
-     │  API      │  │  API      │  │  APIs     │
-     │           │  │           │  │           │
-     │ • Text    │  │ • 9 DBs   │  │ • Drive   │
-     │ • Analysis│  │ • Pages   │  │ • Calendar│
-     │ • Scoring │  │ • Journal │  │ • Sheets  │
-     └───────────┘  └───────────┘  └───────────┘
-                           │
-                    ┌──────▼───────┐
-                    │   Gemini     │
-                    │  (Images)    │
-                    └──────────────┘
+                    ┌────────────────┐
+                    │ Agentic Runtime│
+                    │  (CLI + MCPs)  │
+                    └───────┬────────┘
+                            │
+              ┌─────────────┼─────────────┐
+              │             │             │
+     ┌────────▼───┐  ┌──────▼────┐  ┌────▼──────┐
+     │ Multi-Model│  │  Notion   │  │  Google   │
+     │   LLMs     │  │ API / MCP │  │ Workspace │
+     │            │  │           │  │           │
+     │ • Text     │  │ • 9 DBs   │  │ • Drive   │
+     │ • Analysis │  │ • Pages   │  │ • Calendar│
+     │ • Vision   │  │ • Journal │  │ • Sheets  │
+     └────────────┘  └───────────┘  └───────────┘
 ```
 
 ---
 
 ## Why This Architecture?
 
-### Why not just use ChatGPT / Claude chat?
+### Why not just use a standard web chatbot?
 
-Chat interfaces are stateless. Every conversation starts from zero. This system has persistent memory (`MEMORY.md`, `LEARNINGS.md`), structured dispatch (SKILL.md routing), and automated pipelines (scheduled Python workflows). The difference is the same as between using Google Sheets manually vs. building a data pipeline.
+Chat interfaces are stateless. Every conversation starts from zero. This system has persistent memory (`MEMORY.md`, `LEARNINGS.md`), structured dispatch (`SKILL.md` routing), and automated pipelines (scheduled Python & CI workflows). The difference is the same as between using Google Sheets manually vs. building a data pipeline.
 
-### Why Claude Code specifically?
+### Why a local agentic CLI runtime?
 
-Claude Code operates in a terminal environment with file system access, which means it can:
+Operating in a terminal environment with local file system access and MCP servers means the agent can:
 - Read and write local files (configs, outputs, logs)
-- Execute Python scripts
-- Interact with APIs
+- Execute Python scripts and headless verifications
+- Interact with APIs and MCP servers directly
 - Maintain persistent instruction files that load automatically
 
 This makes it uniquely suited for building a system that bridges conversational AI and automated infrastructure.
@@ -227,7 +222,7 @@ Notion's API is flexible enough to serve as a lightweight database for structure
 
 ### Why separate skills instead of one mega-prompt?
 
-Context window management. A single prompt with all 48+ workflows would be massive, slow, and fragile. Separate skills with their own SKILL.md routers mean Claude Code only loads the context relevant to the current task. This is the same principle behind microservices: bounded contexts, clear interfaces, independent scaling.
+Context window management. A single prompt with all 48+ workflows would be massive, slow, and fragile. Separate skills with their own SKILL.md routers mean the agent only loads the context relevant to the current task. This is the same principle behind microservices: bounded contexts, clear interfaces, independent scaling.
 
 ---
 
@@ -235,7 +230,7 @@ Context window management. A single prompt with all 48+ workflows would be massi
 
 ### Calendar as accountability layer
 
-Google Calendar events are color-coded by category (11 colors → 10 categories like GoPlai, Career, Health, Academic). The WeeklyReview workflow pulls actual hours from the calendar, compares against OKR initiative targets, auto-updates Notion with the delta, and flags deficits. The calendar isn't just scheduling — it's the source of truth for time allocation.
+Google Calendar events are color-coded by category (10 categories across career, content, health, personal, and life ops). The WeeklyReview workflow pulls actual hours from the calendar, compares against OKR initiative targets, auto-updates Notion with the delta, and flags deficits. The calendar isn't just scheduling — it's the source of truth for time allocation.
 
 ### Notion relation filters
 

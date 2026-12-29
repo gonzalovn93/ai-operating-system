@@ -17,24 +17,24 @@ Automated daily workflows for information intake, goal tracking, learning captur
 
 ## Example
 
-**DailyDigest (runs every morning at 8am):**
+**DailyDigest (runs every morning at 7:30 PT in the cloud on GitHub Actions):**
 
-- Fetches from 85+ sources: Twitter lists, RSS feeds, YouTube channels, Hacker News, Gmail newsletters
-- Scores each item 0-100 by relevance to 10 rotating domains (AI Strategy, PM & Growth, Startups, etc.)
-- Clusters related items by topic (0.35 similarity threshold)
-- Generates Claude AI summaries for top 15 items
-- Publishes a formatted digest to today's Notion journal page
+- Fetches from curated RSS feeds, YouTube channels, Hacker News, and Gmail newsletters (IMAP/SMTP)
+- Scores each item 0-100 by relevance to rotating domains (AI Strategy, Search, Agents, PM & Growth, Startups, etc.)
+- Clusters related items by topic and filters out self-promo/clickbait before scoring
+- Generates concise AI summaries and headlines for top items
+- Publishes a formatted digest to Notion and sends a brief morning summary
 
-Total time: ~45 seconds. Replaces 30+ minutes of manual feed scanning.
+Total time: ~45 seconds in CI, zero laptop dependency. Replaces 30+ minutes of manual feed scanning.
 
-**WeeklyReview (runs on command):**
+**WeeklyReview (automated every Sunday):**
 
 - Pulls OKR progress from Notion (auto-resolves quarter via relation properties)
 - Fetches Google Calendar events, categorizes by color-code → time allocation table
-- Compares actual hours against initiative targets (GoPlai, recruiting, training, etc.)
-- Auto-updates initiative progress in Notion from calendar data
-- Asks for manual OKR inputs (user counts, interview counts, etc.)
-- Publishes full analysis to Notion journal
+- Compares actual hours against quarterly initiative targets (career, content, training, personal projects)
+- Auto-updates initiative progress in Notion by adding the week's calendar delta
+- Prompts for non-calendar OKR inputs
+- Publishes a compact insight-first analysis to Notion
 
 ## How They Connect
 
@@ -55,4 +55,4 @@ The core workflows form a closed loop: DailyDigest feeds learning, LearningCaptu
 
 ## Stack
 
-Python · Claude API · Notion API · Google Calendar API · Granola API · Twitter API v2 · YouTube Data API · Gmail OAuth · feedparser · Windows Task Scheduler
+Python · Multi-model LLMs · Notion API / MCP · Google Calendar CLI · Granola MCP · YouTube Data API · Gmail IMAP/SMTP · feedparser · GitHub Actions · Windows Task Scheduler
